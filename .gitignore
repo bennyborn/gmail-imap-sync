@@ -1,0 +1,8 @@
+# Local configuration with passwords and OAuth client secret
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc

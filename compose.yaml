@@ -1,0 +1,41 @@
+services:
+  gmail-imap-sync:
+    build: ./src
+    image: gmail-imap-sync:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      - IMAP_HOST
+      - IMAP_PORT
+      - IMAP_USER
+      - IMAP_PASS
+      - IMAP_FOLDER
+      - GMAIL_USER
+      - GMAIL_LABEL
+      - GMAIL_ARCHIVE
+      - GOOGLE_CLIENT_ID
+      - GOOGLE_CLIENT_SECRET
+      - SYNC_INTERVAL
+      - INITIAL_SYNC_SINCE
+      - DRY_RUN
+      - LOG_LEVEL
+      - TZ
+    volumes:
+      - data:/data
+    # hardening: no root, no capabilities, read-only filesystem
+    read_only: true
+    tmpfs:
+      - /tmp:size=1m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  data:
